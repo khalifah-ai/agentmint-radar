@@ -707,15 +707,15 @@ Contract: https://bscscan.com/address/0x7F78B6ba71D3940AE70A29881c12d51ae67AA788
         function scanOnce() {
           return fetchHead(providers, 0).then(function (head) {
             var chunks = [];
-            for (var from = DEPLOY_BLOCK; from <= head; from += 5000) {
-              chunks.push({ fromBlock: from, toBlock: Math.min(from + 4999, head), address: RADAR_ADDRESS, topics: topics });
+            for (var from = DEPLOY_BLOCK; from <= head; from += 100000) {
+              chunks.push({ fromBlock: from, toBlock: Math.min(from + 99999, head), address: RADAR_ADDRESS, topics: topics });
             }
             var users = {};
             var checkIns = 0;
             var queue = chunks.slice();
             function nextBatch() {
               if (!queue.length) return Promise.resolve();
-              var batch = queue.splice(0, 4);
+              var batch = queue.splice(0, 8);
               return Promise.all(batch.map(function (f) {
                 return fetchLogsAdaptive(providers, f).then(function (logs) {
                   logs.forEach(function (log) {
