@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Token Radar</div>
+  <div class="sub">Which pre-token protocol is worth farming next — and what to do about it. Snapshot <span id="asof"></span>; every number below is computed from that snapshot, nothing is hardcoded.</div>
+</header>
+<main id="app">
+  <section id="kpis" class="kpis"></section>
+  <section id="controls" class="controls"></section>
+  <nav id="tabs" class="tabs">
+    <button data-tab="board" class="on">Board</button>
+    <button data-tab="live">Live tokens</button>
+    <button data-tab="method">Methodology</button>
+  </nav>
+  <section id="boardView"></section>
+  <section id="liveView" hidden></section>
+  <section id="methodView" hidden></section>
+</main>
+<dialog id="detail"></dialog>
+<noscript><p class="noscript">This radar needs JavaScript: the board is computed in your browser from the snapshot data.</p></noscript>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
